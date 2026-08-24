@@ -1,0 +1,45 @@
+
+<h2 class="text-3xl font-bold text-gray-800 mb-8">
+  Login
+</h2>
+
+<form class="space-y-5" [formGroup]="loginForm" (ngSubmit)="submitForm()">
+
+
+
+
+
+<app-input-component
+    [control]="loginForm.get('username')"
+    [typeInput]="'text'"
+    [idInput]="'userame'"
+    [labelInput]="'username'"
+    ></app-input-component>
+
+    <app-input-component
+    [control]="loginForm.get('password')"
+    [typeInput]="'password'"
+    [idInput]="'password'"
+    [labelInput]="'Password'"
+    ></app-input-component>
+
+  
+      <a routerLink="/forgotPassword" class="text-blue-600  cursor-pointer"> forgatePassword </a>
+  <button
+    class="w-full cursor-pointer9 bg-blue-600 text-white py-3 rounded-lg mt-8"
+  >
+    Login
+  </button>
+
+</form>
+
+<p class="text-center mt-6">
+  Don't have an account?
+
+  <a
+    routerLink="/register"
+    class="text-blue-600 cursor-pointer"
+  >
+    Create yours
+  </a>
+</p>

@@ -1,0 +1,351 @@
+ 
+ 
+ 
+ <div class="min-h-screen flex items-center justify-center px-6">
+
+  <div class="w-full max-w-md">
+
+    
+    <div class="flex items-center mb-10">
+
+      <div class="h-3 w-3 rounded-full bg-blue-600"></div>
+
+      <div
+        class="h-px flex-1 mx-2"
+        [class.bg-blue-600]="currentStep >= 2"
+        [class.bg-gray-300]="currentStep < 2">
+      </div>
+
+      <div
+        class="h-3 w-3 rounded-full"
+        [class.bg-blue-600]="currentStep >= 2"
+        [class.bg-gray-300]="currentStep < 2">
+      </div>
+
+      <div
+        class="h-px flex-1 mx-2"
+        [class.bg-blue-600]="currentStep >= 3"
+        [class.bg-gray-300]="currentStep < 3">
+      </div>
+
+      <div
+        class="h-3 w-3 rounded-full"
+        [class.bg-blue-600]="currentStep >= 3"
+        [class.bg-gray-300]="currentStep < 3">
+      </div>
+
+      <div
+        class="h-px flex-1 mx-2"
+        [class.bg-blue-600]="currentStep >= 4"
+        [class.bg-gray-300]="currentStep < 4">
+      </div>
+
+      <div
+        class="h-3 w-3 rounded-full"
+        [class.bg-blue-600]="currentStep >= 4"
+        [class.bg-gray-300]="currentStep < 4">
+      </div>
+
+    </div>
+
+
+    <!-- ================= STEP 1 ================= -->
+
+<form [formGroup]="registerForm"  (ngSubmit)="submitForm()" >
+  @if (currentStep === 1) {
+
+  <div>
+
+   <h1 class="text-2xl font-bold text-gray-800">
+     Create Account
+    </h1>
+
+    <app-input-component
+    [control]="registerForm.get('email')"
+    [typeInput]="'email'"
+    [idInput]="'email'"
+    [labelInput]="'Email'"
+    ></app-input-component>
+
+    <button
+   type="button"
+   (click)="nextStep()"
+    class="w-full mt-8 border cursor-pointer border-gray-300
+   rounded-md py-3 text-gray-600
+   hover:bg-gray-50"
+        >
+     Next
+    <span class="ml-2">›</span>
+    </button>
+
+    <p class="text-center text-sm text-gray-400 mt-6">
+    Already have an account?
+    <span class="text-blue-600 cursor-pointer">
+           <a routerLink="/login">Login</a> 
+          </span>
+        </p>
+
+      </div>
+
+    }
+
+
+    <!-- ================= STEP 2 ================= -->
+@if (currentStep === 2) { 
+ 
+  <div> 
+ 
+    <h1 class="text-2xl font-bold text-gray-800"> 
+      Create Account 
+    </h1> 
+ 
+    <h2 class="text-lg font-semibold text-blue-600 mt-2"> 
+      Verify OTP 
+    </h2> 
+ 
+    <p class="text-sm text-gray-400 mt-2"> 
+      Please enter the 6-digit code we have sent to 
+      your email. 
+      <span class="text-blue-600 cursor-pointer"> 
+        Edit 
+      </span> 
+    </p> 
+ 
+    <div class="flex gap-3 mt-8"> 
+ 
+      @for (item of [1,2,3,4,5,6]; track item) { 
+ 
+        <input 
+          maxlength="1" 
+          class="w-12 h-12 text-center border 
+                 border-gray-300 rounded-md 
+                 outline-none focus:border-blue-500" 
+        > 
+ 
+      } 
+ 
+    </div> 
+ 
+    <p class="text-center text-sm text-gray-400 mt-5"> 
+      You can request another code in: 
+      <span class="text-gray-600">60s</span> 
+    </p> 
+ 
+    <button 
+      type="button" 
+      (click)="nextStep()" 
+      class="w-full mt-6 border border-gray-300 
+             rounded-md py-3 text-gray-600" 
+    > 
+      Verify Code 
+    </button> 
+ 
+    <button 
+      type="button" 
+      (click)="previousStep()" 
+      class="w-full mt-3 text-sm text-gray-500" 
+    > 
+      ← Previous 
+    </button> 
+ 
+  </div> 
+ 
+}
+  
+    <!-- ================= STEP 3 ================= -->
+
+    @if (currentStep === 3) {
+
+      <div>
+
+        <h1 class="text-2xl font-bold text-gray-800">
+          Create Account
+        </h1>
+
+        <h2 class="text-lg font-semibold text-blue-600 mt-2">
+          Tell us more about you
+        </h2>
+
+
+        <!-- First / Last Name -->
+
+        <div class="grid grid-cols-2 gap-4 mt-7">
+
+          <div>
+            <app-input-component
+    [control]="registerForm.get('firstName')"
+    [typeInput]="'text'"
+    [idInput]="'firstName'"
+    [labelInput]="'firstName'"
+    ></app-input-component>
+          </div>
+
+          <div>
+           <app-input-component
+    [control]="registerForm.get('lastName')"
+    [typeInput]="'text'"
+    [idInput]="'lastName'"
+    [labelInput]="'lastName'"
+    ></app-input-component>
+          </div>
+
+        </div>
+
+
+        <!-- Username -->
+
+        <div class="mt-5">
+
+          <app-input-component
+    [control]="registerForm.get('username')"
+    [typeInput]="'text'"
+    [idInput]="'userName'"
+    [labelInput]="'userName'"
+    ></app-input-component>
+
+        </div>
+
+
+        <!-- Phone -->
+
+        <div class="mt-5">
+
+          
+
+          
+
+           <app-input-component
+    [control]="registerForm.get('phone')"
+    [typeInput]="'tel'"
+    [idInput]="'phone'"
+    [labelInput]="'phone'"
+    ></app-input-component>
+
+          
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="flex gap-3 mt-8">
+
+          <button
+            type="button"
+            (click)="previousStep()"
+            class="w-1/3 border border-gray-300
+                   rounded-md py-3 text-gray-600"
+          >
+            Previous
+          </button>
+
+          <button
+            type="button"
+            (click)="nextStep()"
+            class="flex-1 border border-gray-300
+                   rounded-md py-3 text-gray-600"
+          >
+            Next
+            <span class="ml-2">›</span>
+          </button>
+
+        </div>
+
+      </div>
+
+    }
+    
+
+
+    <!-- ================= STEP 4 ================= -->
+
+    @if (currentStep === 4) {
+
+      <div>
+
+        <h1 class="text-2xl font-bold text-gray-800">
+          Create Account
+        </h1>
+
+        <h2 class="text-lg font-semibold text-blue-600 mt-2">
+          Create a strong password
+        </h2>
+
+
+        <!-- Password -->
+
+        <div class="mt-8">
+
+          
+
+          <div class="relative">
+
+           <app-input-component
+    [control]="registerForm.get('password')"
+    [typeInput]="'password'"
+    [idInput]="'password'"
+    [labelInput]="'password'"
+    ></app-input-component>
+
+          </div>
+
+        </div>
+
+
+        <!-- Confirm Password -->
+
+        <div class="mt-6">
+
+         
+
+          <div class="relative">
+
+            <app-input-component
+    [control]="registerForm.get('confirmPassword')"
+    [typeInput]="'password'"
+    [idInput]="'confirmPassword'"
+    [labelInput]="'confirmPassword'"
+    ></app-input-component>
+          </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="flex gap-3 mt-8">
+
+          <button
+            type="button"
+            (click)="previousStep()"
+            class="w-1/3 border border-gray-300
+                   rounded-md py-3 text-gray-600"
+          >
+            Previous
+          </button>
+
+          
+          
+ <button
+          
+          
+            type="submit"
+            class="flex-1 bg-blue-600
+            cursor-pointer
+                   text-white rounded-md py-3
+                   hover:bg-blue-700"
+          >
+            Create Account
+          </button>
+        </div>
+
+      </div>
+
+    }
+
+    
+</form>
+
+  </div>
+
+</div>

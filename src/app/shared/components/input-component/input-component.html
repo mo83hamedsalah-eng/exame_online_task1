@@ -1,0 +1,91 @@
+<div class="relative z-0 w-full mb-5 group">
+      @if (element==='input') {
+
+         <label [class]="{
+        'text-blue-700':control?.valid,
+        'text-red-700':control?.invalid&&control?.touched
+      }" [for]="idInput" class="block mb-2">{{labelInput}}
+      
+    <span class="text-red-500">*</span></label>
+
+    <input
+
+    [type]="typeInput"
+       [formControl]="control" 
+       [id]="idInput"
+        [class]="{
+        'border-blue-700':control?.valid,
+        'border-red-700':control?.invalid&&control?.touched
+            }" placeholder=" " required
+      
+             class="w-full border rounded-lg px-4 py-3"
+    />
+
+
+
+
+
+
+        <!-- <input 
+      class="block mb-4 py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 "
+      [type]="typeInput"
+       [formControl]="control" 
+       [id]="idInput"
+        [class]="{
+        'border-blue-700':control?.valid,
+        'border-red-700':control?.invalid&&control?.touched
+      }" placeholder=" " required /> -->
+      <!-- }@else if (element==='text') {
+        <textarea
+      class="block mb-4 py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 "
+      
+       [formControl]="control" 
+       [id]="idInput"
+        [class]="{
+        'border-blue-700':control?.valid,
+        'border-red-700':control?.invalid&&control?.touched
+      }" placeholder=" " required ></textarea> -->
+
+      }
+
+    
+
+      <!-- <label  [class]="{
+        'text-blue-700':control?.valid,
+        'text-red-700':control?.invalid&&control?.touched
+      }" [for]="idInput" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0  peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">{{labelInput}}</label> -->
+      @if (control?.errors&&control?.touched) {
+        <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+  
+  <span class="sr-only">Danger</span>
+  <div>
+  
+      <ul class="mt-1.5 list-disc list-inside">
+        @if (control?.hasError('required')) {
+            <li>input is required</li>
+        }
+        @if (control?.hasError('minlength')) {
+            <li>Name must be longer than 3 characters</li>
+        }
+        @if (control?.hasError('maxlength')) {
+            <li>Name must be less than 20 characters</li>
+        }
+        @if (control?.hasError('email')) {
+            <li>please enter valid email</li>
+        }
+        
+
+        @if (control?.hasError('pattern')) {
+            <li>custome field match the pattern</li>
+        }
+        @if (control?.hasError('mismatch')) {
+            <li>password confirmathion is inccorect</li>
+        }
+
+        
+        
+    </ul>
+  </div>
+</div>
+      }
+  </div>
